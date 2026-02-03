@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Educator Portal | Teacher Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Elegant background pattern */
+        .bg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 25% 25%, #fff 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, #fff 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(15px);
+            padding: 50px 45px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 60px rgba(33, 147, 176, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: fadeSlideIn 0.8s ease-out;
+            z-index: 10;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            color: #2193b0;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: linear-gradient(135deg, #2193b0, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: #2d3748;
+            font-size: 34px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2193b0, #0056b3);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2193b0;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(33, 147, 176, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .password-toggle:hover {
+            color: #2193b0;
+        }
+
+        .teacher-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 30px;
+            font-size: 15px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            padding: 5px 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        .forgot-link:hover {
+            color: #2193b0;
+            border-bottom-color: #2193b0;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #0056b3, #2193b0);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 86, 179, 0.4);
+            background: linear-gradient(135deg, #004a9c, #1a84a6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .admin-note {
+            background: #f0f9ff;
+            border-left: 4px solid #2193b0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .admin-note p {
+            color: #2d3748;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .admin-note i {
+            color: #2193b0;
+            margin-right: 8px;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .link {
+            text-decoration: none;
+            color: #4a5568;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .link:hover {
+            color: #0056b3;
+            transform: translateX(3px);
+        }
+
+        .link-back {
+            color: #2193b0;
+        }
+
+        .link-register {
+            color: #0056b3;
+            font-weight: 600;
+        }
+
+        .link-register:hover {
+            color: #2193b0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+                align-items: center;
+            }
+            
+            .login-container {
+                margin-top: 0;
+                padding: 40px 30px;
+            }
+            
+            h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 35px 25px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .teacher-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        /* Short screen adjustment */
+        @media (max-height: 700px) {
+            body {
+                padding: 20px;
+                align-items: center;
+            }
+            
+            .login-container {
+                margin-top: 0;
+                padding: 40px 35px;
+            }
+            
+            .logo-icon {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background pattern -->
+    <div class="bg-pattern"></div>
+
+    <div class="login-container">
+        <div class="logo-header">
+            <div class="logo-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="badge">
+                <i class="fas fa-shield-alt"></i> Educator Portal
+            </div>
+            <h2>Welcome Back, Teacher</h2>
+            <p class="subtitle">Access your dashboard and manage your classes</p>
+        </div>
+
+        <form id="teacherLoginForm" action="teacher_dashboard.html" method="post">
+            <div class="input-group">
+                <i class="fas fa-id-badge"></i>
+                <input type="text" placeholder="Teacher ID or Email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="teacherPassword" placeholder="Password" required>
+                <span class="password-toggle" id="toggleTeacherPassword">
+                    <i class="far fa-eye"></i>
+                </span>
+            </div>
+
+            <div class="teacher-options">
+                <label class="remember">
+                    <input type="checkbox" checked>
+                    <span>Stay signed in</span>
+                </label>
+                <a href="teacher_forgot.html" class="forgot-link">
+                    <i class="fas fa-key"></i> Forgot password?
+                </a>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-sign-in-alt"></i> Access Dashboard
+            </button>
+        </form>
+
+        <div class="admin-note">
+            <p><i class="fas fa-info-circle"></i> <strong>Administrator Access:</strong> Use your admin credentials for full system control and analytics.</p>
+        </div>
+
+        <div class="links">
+            <a href="index.html" class="link link-back">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="teachreg.html" class="link link-register">
+                <i class="fas fa-user-plus"></i> Register Faculty
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        const togglePassword = document.getElementById('toggleTeacherPassword');
+        const password = document.getElementById('teacherPassword');
+
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.innerHTML = type === 'password' 
+                ? '<i class="far fa-eye"></i>' 
+                : '<i class="far fa-eye-slash"></i>';
+        });
+
+        // Form submission with professional animation
+        const form = document.getElementById('teacherLoginForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            btn.style.opacity = '0.9';
+            btn.disabled = true;
+
+            // Simulate authentication process
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Access Granted!';
+                btn.style.background = 'linear-gradient(135deg, #0f9b8e, #1d976c)';
+                
+                // Redirect to teacher dashboard
+                setTimeout(() => {
+                    window.location.href = 'teacher_dashboard.html';
+                }, 1200);
+            }, 1800);
+        });
+
+        // Add hover effect to links
+        document.querySelectorAll('.link').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transform = 'translateX(5px)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Auto-focus on first input
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstInput = document.querySelector('input[type="text"]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        });
+    </script>
+
+</body>
+</html>

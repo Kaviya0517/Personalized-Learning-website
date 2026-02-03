@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reset Password | LearnFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .reset-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 45px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideUp 0.8s ease-out;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 56px;
+            color: #667eea;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f7fafc;
+            padding: 8px;
+            border-radius: 16px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .role-btn.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .role-btn i {
+            font-size: 18px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px 18px 60px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .verification-method {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 16px;
+            border-left: 4px solid #667eea;
+        }
+
+        .method-title {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-description {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .timer {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: #667eea;
+            transform: scale(1.2);
+        }
+
+        .step.completed {
+            background: #48bb78;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            color: #276749;
+            display: block;
+        }
+
+        .message.error {
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            color: #c53030;
+            display: block;
+        }
+
+        .message.info {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            color: #2c5282;
+            display: block;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .link {
+            text-decoration: none;
+            color: #4a5568;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .link:hover {
+            color: #667eea;
+            transform: translateX(3px);
+        }
+
+        /* OTP Input Styles */
+        .otp-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .otp-input {
+            width: 60px;
+            height: 70px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .otp-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+
+        /* New Password Fields */
+        .password-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .password-toggle:hover {
+            color: #667eea;
+        }
+
+        .password-strength {
+            margin-top: 10px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            background: #e53e3e;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .reset-container {
+                padding: 40px 30px;
+                max-width: 400px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .otp-input {
+                width: 50px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .reset-container {
+                padding: 35px 25px;
+            }
+            
+            .role-selector {
+                flex-direction: column;
+            }
+            
+            .otp-container {
+                gap: 10px;
+            }
+            
+            .otp-input {
+                width: 45px;
+                height: 55px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="reset-container">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h2>Reset Your Password</h2>
+            <p class="subtitle">Enter your email or username and we'll send you instructions to reset your password.</p>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="role-selector">
+            <button class="role-btn active" id="studentBtn" data-role="student">
+                <i class="fas fa-user-graduate"></i> Student
+            </button>
+            <button class="role-btn" id="teacherBtn" data-role="teacher">
+                <i class="fas fa-chalkboard-teacher"></i> Teacher
+            </button>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="steps">
+            <div class="step active" id="step1"></div>
+            <div class="step" id="step2"></div>
+            <div class="step" id="step3"></div>
+        </div>
+
+        <!-- Step 1: Email/Username Input -->
+        <div id="step1-content">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="text" id="userIdentifier" placeholder="Enter your email or username" autofocus>
+            </div>
+
+            <div class="verification-method">
+                <div class="method-title">
+                    <i class="fas fa-shield-alt"></i> Verification Method
+                    <span class="timer" id="methodTimer">05:00</span>
+                </div>
+                <p class="method-description">
+                    We'll send a 6-digit verification code to your registered email address. 
+                    The code expires in 5 minutes.
+                </p>
+            </div>
+
+            <button id="sendCodeBtn">
+                <i class="fas fa-paper-plane"></i> Send Verification Code
+            </button>
+        </div>
+
+        <!-- Step 2: OTP Verification (Hidden by default) -->
+        <div id="step2-content" style="display: none;">
+            <div class="message info">
+                <i class="fas fa-info-circle"></i> 
+                Verification code sent to <span id="userEmail"></span>
+            </div>
+
+            <div class="otp-container">
+                <input type="text" maxlength="1" class="otp-input" data-index="0">
+                <input type="text" maxlength="1" class="otp-input" data-index="1">
+                <input type="text" maxlength="1" class="otp-input" data-index="2">
+                <input type="text" maxlength="1" class="otp-input" data-index="3">
+                <input type="text" maxlength="1" class="otp-input" data-index="4">
+                <input type="text" maxlength="1" class="otp-input" data-index="5">
+            </div>
+
+            <p style="text-align: center; color: #718096; margin-bottom: 25px; font-size: 14px;">
+                Didn't receive the code? 
+                <a href="#" id="resendCode" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                    Resend Code
+                </a>
+                <span id="resendTimer" style="margin-left: 10px;"></span>
+            </p>
+
+            <button id="verifyCodeBtn" disabled>
+                <i class="fas fa-check-circle"></i> Verify Code
+            </button>
+        </div>
+
+        <!-- Step 3: New Password (Hidden by default) -->
+        <div id="step3-content" style="display: none;">
+            <div class="message success">
+                <i class="fas fa-check-circle"></i> 
+                Email verified! Now set your new password
+            </div>
+
+            <div class="input-group password-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="newPassword" placeholder="New Password" autocomplete="new-password">
+                <span class="password-toggle" id="toggleNewPassword">
+                    <i class="far fa-eye"></i>
+                </span>
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+            </div>
+
+            <div class="input-group password-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="confirmPassword" placeholder="Confirm New Password" autocomplete="new-password">
+                <span class="password-toggle" id="toggleConfirmPassword">
+                    <i class="far fa-eye"></i>
+                </span>
+            </div>
+
+            <div class="message error" id="passwordError" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i> 
+                Passwords do not match!
+            </div>
+
+            <button id="resetPasswordBtn">
+                <i class="fas fa-sync-alt"></i> Reset Password
+            </button>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div id="successMessage" class="message success" style="display: none;">
+            <i class="fas fa-check-circle"></i> 
+            <strong>Password Reset Successful!</strong><br>
+            Your password has been updated. You can now log in with your new password.
+        </div>
+
+        <div class="links">
+            <a href="index.html" class="link">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="#" id="loginLink" class="link">
+                <i class="fas fa-sign-in-alt"></i> Back to Login
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Generate animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5px and 30px
+                const size = Math.random() * 25 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // DOM Elements
+        const studentBtn = document.getElementById('studentBtn');
+        const teacherBtn = document.getElementById('teacherBtn');
+        const userIdentifier = document.getElementById('userIdentifier');
+        const sendCodeBtn = document.getElementById('sendCodeBtn');
+        const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+        const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+        const resendCode = document.getElementById('resendCode');
+        
+        // Step elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step1Content = document.getElementById('step1-content');
+        const step2Content = document.getElementById('step2-content');
+        const step3Content = document.getElementById('step3-content');
+        const successMessage = document.getElementById('successMessage');
+        
+        // State
+        let currentRole = 'student';
+        let userEmail = '';
+        let timerInterval;
+        let otpCode = '';
+
+        // Initialize
+        createParticles();
+        updateLoginLink();
+
+        // Role Selection
+        studentBtn.addEventListener('click', () => {
+            setActiveRole('student');
+        });
+
+        teacherBtn.addEventListener('click', () => {
+            setActiveRole('teacher');
+        });
+
+        function setActiveRole(role) {
+            currentRole = role;
+            
+            // Update buttons
+            studentBtn.classList.toggle('active', role === 'student');
+            teacherBtn.classList.toggle('active', role === 'teacher');
+            
+            // Update placeholder based on role
+            const placeholder = role === 'student' 
+                ? 'Enter your student ID or email' 
+                : 'Enter your teacher ID or email';
+            userIdentifier.placeholder = placeholder;
+            
+            // Update login link
+            updateLoginLink();
+        }
+
+        function updateLoginLink() {
+            const loginLink = document.getElementById('loginLink');
+            loginLink.href = currentRole === 'student' ? 'student_login.html' : 'teacher_login.html';
+        }
+
+        // Step 1: Send Verification Code
+        sendCodeBtn.addEventListener('click', () => {
+            const identifier = userIdentifier.value.trim();
+            
+            if (!identifier) {
+                showMessage('Please enter your email or username', 'error');
+                return;
+            }
+            
+            // Simulate sending code
+            sendCodeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            sendCodeBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Store user email for display
+                userEmail = identifier.includes('@') ? identifier : `${identifier}@${currentRole === 'student' ? 'student.edu' : 'school.edu'}`;
+                document.getElementById('userEmail').textContent = userEmail;
+                
+                // Generate random OTP for demo
+                otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+                console.log(`Demo OTP Code: ${otpCode}`); // For testing
+                
+                // Move to step 2
+                goToStep(2);
+                startTimer(300); // 5 minutes
+                
+                showMessage(`Verification code sent to ${userEmail}`, 'info');
+            }, 1500);
+        });
+
+        // Step 2: OTP Verification
+        const otpInputs = document.querySelectorAll('.otp-input');
+        
+        // OTP input handling
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                // Move to next input if current has value
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+                
+                checkOTP();
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                // Move to previous input on backspace if empty
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        function checkOTP() {
+            let enteredOTP = '';
+            otpInputs.forEach(input => {
+                enteredOTP += input.value;
+            });
+            
+            // Enable verify button if all 6 digits entered
+            verifyCodeBtn.disabled = enteredOTP.length !== 6;
+        }
+
+        verifyCodeBtn.addEventListener('click', () => {
+            let enteredOTP = '';
+            otpInputs.forEach(input => {
+                enteredOTP += input.value;
+            });
+            
+            // For demo purposes, accept any 6-digit code
+            // In real implementation, verify against generated OTP
+            if (enteredOTP.length === 6) {
+                verifyCodeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+                
+                setTimeout(() => {
+                    goToStep(3);
+                    showMessage('Code verified! Set your new password.', 'success');
+                }, 1000);
+            } else {
+                showMessage('Please enter the complete 6-digit code', 'error');
+            }
+        });
+
+        // Resend code functionality
+        resendCode.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Generate new OTP
+            otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            console.log(`New Demo OTP Code: ${otpCode}`); // For testing
+            
+            // Clear OTP inputs
+            otpInputs.forEach(input => input.value = '');
+            verifyCodeBtn.disabled = true;
+            
+            // Restart timer
+            startTimer(300);
+            
+            showMessage('New verification code sent!', 'info');
+        });
+
+        // Step 3: Password Reset
+        const newPassword = document.getElementById('newPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const toggleNewPassword = document.getElementById('toggleNewPassword');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const passwordError = document.getElementById('passwordError');
+
+        // Password toggle visibility
+        toggleNewPassword.addEventListener('click', () => {
+            const type = newPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            newPassword.setAttribute('type', type);
+            toggleNewPassword.innerHTML = type === 'password' 
+                ? '<i class="far fa-eye"></i>' 
+                : '<i class="far fa-eye-slash"></i>';
+        });
+
+        toggleConfirmPassword.addEventListener('click', () => {
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+            toggleConfirmPassword.innerHTML = type === 'password' 
+                ? '<i class="far fa-eye"></i>' 
+                : '<i class="far fa-eye-slash"></i>';
+        });
+
+        // Password strength checker
+        newPassword.addEventListener('input', function() {
+            const value = this.value;
+            let strength = 0;
+            
+            if (value.length >= 8) strength += 25;
+            if (value.length >= 12) strength += 10;
+            if (/[A-Z]/.test(value)) strength += 25;
+            if (/[0-9]/.test(value)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(value)) strength += 25;
+            
+            strengthBar.style.width = Math.min(strength, 100) + '%';
+            
+            if (strength < 50) {
+                strengthBar.style.background = '#e53e3e';
+            } else if (strength < 75) {
+                strengthBar.style.background = '#d69e2e';
+            } else {
+                strengthBar.style.background = '#38a169';
+            }
+            
+            // Check password match
+            checkPasswordMatch();
+        });
+
+        confirmPassword.addEventListener('input', checkPasswordMatch);
+
+        function checkPasswordMatch() {
+            const pass1 = newPassword.value;
+            const pass2 = confirmPassword.value;
+            
+            if (pass2 && pass1 !== pass2) {
+                passwordError.style.display = 'block';
+                resetPasswordBtn.disabled = true;
+            } else {
+                passwordError.style.display = 'none';
+                resetPasswordBtn.disabled = !pass1 || !pass2;
+            }
+        }
+
+        // Final password reset
+        resetPasswordBtn.addEventListener('click', () => {
+            if (newPassword.value !== confirmPassword.value) {
+                showMessage('Passwords do not match!', 'error');
+                return;
+            }
+            
+            if (newPassword.value.length < 8) {
+                showMessage('Password must be at least 8 characters long', 'error');
+                return;
+            }
+            
+            resetPasswordBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Resetting...';
+            resetPasswordBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message and hide step 3
+                step3Content.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Update steps
+                step3.classList.add('completed');
+                
+                // Update login link text
+                const loginLink = document.getElementById('loginLink');
+                loginLink.innerHTML = '<i class="fas fa-sign-in-alt"></i> Go to Login';
+                
+                showMessage('Password reset successful! You can now login.', 'success');
+            }, 1500);
+        });
+
+        // Timer functions
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            
+            let timeLeft = seconds;
+            const timerElement = document.getElementById('methodTimer');
+            const resendTimerElement = document.getElementById('resendTimer');
+            
+            function updateTimer() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    resendTimerElement.textContent = `(Resend in ${minutes}:${seconds.toString().padStart(2, '0')})`;
+                    resendCode.style.pointerEvents = 'none';
+                    resendCode.style.opacity = '0.6';
+                } else {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = 'Expired';
+                    timerElement.style.background = '#e53e3e';
+                    resendTimerElement.textContent = '';
+                    resendCode.style.pointerEvents = 'auto';
+                    resendCode.style.opacity = '1';
+                }
+            }
+            
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Step navigation
+        function goToStep(stepNumber) {
+            // Hide all content
+            step1Content.style.display = 'none';
+            step2Content.style.display = 'none';
+            step3Content.style.display = 'none';
+            
+            // Reset buttons
+            sendCodeBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Verification Code';
+            sendCodeBtn.disabled = false;
+            
+            // Update steps visualization
+            [step1, step2, step3].forEach((step, index) => {
+                step.classList.remove('active');
+                if (index + 1 < stepNumber) {
+                    step.classList.add('completed');
+                }
+            });
+            
+            // Show current step content and mark as active
+            if (stepNumber === 1) {
+                step1Content.style.display = 'block';
+                step1.classList.add('active');
+                userIdentifier.focus();
+            } else if (stepNumber === 2) {
+                step2Content.style.display = 'block';
+                step2.classList.add('active');
+                otpInputs[0].focus();
+            } else if (stepNumber === 3) {
+                step3Content.style.display = 'block';
+                step3.classList.add('active');
+                newPassword.focus();
+            }
+        }
+
+        // Message display
+        function showMessage(text, type) {
+            // Create temporary message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : 'info-circle'}"></i> ${text}`;
+            
+            // Insert after subtitle
+            const subtitle = document.querySelector('.subtitle');
+            subtitle.parentNode.insertBefore(messageDiv, subtitle.nextSibling);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.parentNode.removeChild(messageDiv);
+                }
+            }, 5000);
+        }
+
+        // Auto-focus first input
+        userIdentifier.focus();
+    </script>
+
+</body>
+</html>
