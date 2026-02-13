@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Learning Goal | Personalized Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --exam: #f093fb;
+            --interview: #4facfe;
+            --concept: #43e97b;
+            --project: #fa709a;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .header .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* Goals Grid */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .goal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid transparent;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .goal-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: var(--card-color-1);
+        }
+
+        .goal-card.selected {
+            border-color: var(--card-color-1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .goal-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .goal-card.selected .checkmark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Goal Card Variants */
+        .goal-card.exam {
+            --card-color-1: #f093fb;
+            --card-color-2: #f5576c;
+        }
+
+        .goal-card.interview {
+            --card-color-1: #4facfe;
+            --card-color-2: #00f2fe;
+        }
+
+        .goal-card.concept {
+            --card-color-1: #43e97b;
+            --card-color-2: #38f9d7;
+        }
+
+        .goal-card.project {
+            --card-color-1: #fa709a;
+            --card-color-2: #fee140;
+        }
+
+        .goal-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover .goal-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .checkmark {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 35px;
+            height: 35px;
+            background: #48bb78;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+
+        .goal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .goal-description {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .goal-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .goal-features li {
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .goal-features li i {
+            color: var(--card-color-1);
+            font-size: 16px;
+        }
+
+        /* Action Buttons */
+        .action-section {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .continue-btn {
+            padding: 18px 50px;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .skip-link {
+            display: block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .skip-link:hover {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .goals-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .goal-card {
+                padding: 30px 20px;
+            }
+
+            .goal-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+
+            .goal-title {
+                font-size: 20px;
+            }
+
+            .continue-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Animation delays for staggered effect */
+        .goal-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .goal-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .goal-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .goal-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Choose Your Learning Goal</h1>
+            <p>Select your primary learning objective to get personalized content and recommendations</p>
+            <p class="subtitle">You can change this anytime from your dashboard</p>
+        </div>
+
+        <!-- Goals Grid -->
+        <div class="goals-grid">
+            <!-- Exam Preparation -->
+            <div class="goal-card exam" data-goal="exam">
+                <div class="goal-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h3 class="goal-title">Exam Preparation</h3>
+                <p class="goal-description">
+                    Ace your exams with comprehensive coverage and practice tests
+                </p>
+                <ul class="goal-features">
+                    <li><i class="fas fa-check-circle"></i> Complete syllabus coverage</li>
+                    <li><i class="fas fa-check-circle"></i> Time-bound practice tests</li>
+                    <li><i class="fas fa-check-circle"></i> Exam pattern questions</li>
+                    <li><i class="fas fa-check-circle"></i> Performance analytics</li>
+                </ul>
+            </div>
+
+            <!-- Interview Preparation -->
+            <div class="goal-card interview" data-goal="interview">
+                <div class="goal-icon">
+                    <i class="fas fa-briefcase"></i>
+                    <div class="checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h3 class="goal-title">Interview Preparation</h3>
+                <p class="goal-description">
+                    Master coding interviews with real company questions
+                </p>
+                <ul class="goal-features">
+                    <li><i class="fas fa-check-circle"></i> Company-wise questions</li>
+                    <li><i class="fas fa-check-circle"></i> Coding challenges</li>
+                    <li><i class="fas fa-check-circle"></i> Problem-solving patterns</li>
+                    <li><i class="fas fa-check-circle"></i> Mock interviews</li>
+                </ul>
+            </div>
+
+            <!-- Concept Clarity -->
+            <div class="goal-card concept" data-goal="concept">
+                <div class="goal-icon">
+                    <i class="fas fa-brain"></i>
+                    <div class="checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h3 class="goal-title">Concept Clarity</h3>
+                <p class="goal-description">
+                    Build strong fundamentals with deep understanding
+                </p>
+                <ul class="goal-features">
+                    <li><i class="fas fa-check-circle"></i> Detailed explanations</li>
+                    <li><i class="fas fa-check-circle"></i> Visual learning aids</li>
+                    <li><i class="fas fa-check-circle"></i> Concept-based quizzes</li>
+                    <li><i class="fas fa-check-circle"></i> Theory mastery</li>
+                </ul>
+            </div>
+
+            <!-- Project Building -->
+            <div class="goal-card project" data-goal="project">
+                <div class="goal-icon">
+                    <i class="fas fa-code"></i>
+                    <div class="checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h3 class="goal-title">Project Building</h3>
+                <p class="goal-description">
+                    Learn by doing with hands-on project experience
+                </p>
+                <ul class="goal-features">
+                    <li><i class="fas fa-check-circle"></i> Real-world projects</li>
+                    <li><i class="fas fa-check-circle"></i> Implementation guides</li>
+                    <li><i class="fas fa-check-circle"></i> Practical applications</li>
+                    <li><i class="fas fa-check-circle"></i> Portfolio building</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+            <button class="continue-btn" id="continueBtn" disabled>
+                Continue to Dashboard <i class="fas fa-arrow-right"></i>
+            </button>
+            <a href="student_dashboard.html" class="skip-link">Skip for now</a>
+        </div>
+    </div>
+
+    <script>
+        let selectedGoal = null;
+
+        // Goal card selection
+        document.querySelectorAll('.goal-card').forEach(card => {
+            card.addEventListener('click', function () {
+                // Remove selection from all cards
+                document.querySelectorAll('.goal-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+
+                // Add selection to clicked card
+                this.classList.add('selected');
+                selectedGoal = this.getAttribute('data-goal');
+
+                // Enable continue button
+                document.getElementById('continueBtn').disabled = false;
+
+                // Add pulse animation to button
+                const btn = document.getElementById('continueBtn');
+                btn.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    btn.style.animation = '';
+                }, 500);
+            });
+        });
+
+        // Continue button
+        document.getElementById('continueBtn').addEventListener('click', function () {
+            if (selectedGoal) {
+                // Save goal to localStorage
+                localStorage.setItem('learningGoal', selectedGoal);
+
+                // Show success message
+                this.innerHTML = '<i class="fas fa-check-circle"></i> Goal Saved! Redirecting...';
+                this.style.background = 'linear-gradient(135deg, #43e97b, #38f9d7)';
+                this.style.color = 'white';
+
+                // Redirect to subject selection after short delay
+                setTimeout(() => {
+                    window.location.href = 'subject_selection.html';
+                }, 1000);
+            }
+        });
+
+        // Check if goal is already set
+        window.addEventListener('load', function () {
+            const savedGoal = localStorage.getItem('learningGoal');
+            if (savedGoal) {
+                const card = document.querySelector(`[data-goal="${savedGoal}"]`);
+                if (card) {
+                    card.classList.add('selected');
+                    selectedGoal = savedGoal;
+                    document.getElementById('continueBtn').disabled = false;
+                }
+            }
+        });
+
+        // Add pulse animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

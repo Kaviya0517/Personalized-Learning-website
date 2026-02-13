@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Groups | LearnFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1a5f7a;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .user-profile {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .user-info h3 {
+            font-size: 15px;
+            margin-bottom: 2px;
+            color: white;
+        }
+
+        .user-info p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            margin-left: 260px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .group-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .group-info h3 {
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .group-info p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .btn-join {
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <h3>John Doe</h3>
+                <p>Student ID: 2024001</p>
+            </div>
+        </div>
+        <ul style="list-style: none;">
+            <li><a href="student_dashboard.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="my_classes.html" class="nav-link"><i class="fas fa-book"></i> My Topics</a></li>
+            <li><a href="goal_selection.html" class="nav-link"><i class="fas fa-route"></i> Learning Path</a></li>
+            <li><a href="interview_prep.html" class="nav-link"><i class="fas fa-briefcase"></i> Interview Prep</a></li>
+            <li><a href="projects_gallery.html" class="nav-link"><i class="fas fa-code"></i> Projects</a></li>
+            <li><a href="progress_achievements.html" class="nav-link"><i class="fas fa-trophy"></i> Achievements</a>
+            </li>
+            <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>Study Groups</h1>
+            <button class="btn-join">+ Create New Group</button>
+        </div>
+
+        <div class="group-card">
+            <div class="group-info">
+                <h3>DSA Warriors</h3>
+                <p>12 Members • Active now • Topic: Binary Search Trees</p>
+            </div>
+            <button class="btn-join">Enter Chat</button>
+        </div>
+
+        <div class="group-card">
+            <div class="group-info">
+                <h3>Interview Prep 2026</h3>
+                <p>45 Members • Last active: 2h ago</p>
+            </div>
+            <button class="btn-join" style="background: #e5e7eb; color: #374151;">Joined</button>
+        </div>
+    </main>
+</body>
+
+</html>

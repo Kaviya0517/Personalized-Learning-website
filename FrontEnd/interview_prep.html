@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Prep Center | LearnFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #4facfe;
+            --secondary: #00f2fe;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --border: #e2e8f0;
+            --company-accent: #667eea;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar (Universal) */
+        .sidebar {
+            width: 260px;
+            background: #1a5f7a;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .user-profile {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .user-info h3 {
+            font-size: 15px;
+            margin-bottom: 2px;
+            color: white;
+        }
+
+        .user-info p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            margin-left: 260px;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-text h1 {
+            color: var(--dark);
+            font-size: 26px;
+        }
+
+        .header-text p {
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        /* Company Filters */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .company-card:hover,
+        .company-card.active {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-card i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .company-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        /* Question Categories */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .cat-chip {
+            padding: 10px 20px;
+            background: white;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .cat-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Question List */
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .q-info h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .q-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .q-tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .q-tag.easy {
+            background: rgba(72, 187, 120, 0.1);
+            color: #48bb78;
+        }
+
+        .q-tag.medium {
+            background: rgba(237, 136, 54, 0.1);
+            color: #ed8936;
+        }
+
+        .q-tag.hard {
+            background: rgba(245, 101, 101, 0.1);
+            color: #f56565;
+        }
+
+        .btn-solve {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-solve:hover {
+            background: #4facfe;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Mock Interview Banner */
+        .mock-banner {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 40px;
+            border-radius: 25px;
+            color: white;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-banner::after {
+            content: '\f500';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            font-size: 150px;
+            opacity: 0.1;
+        }
+
+        .mock-banner h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .btn-mock {
+            background: white;
+            color: #1e3c72;
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-mock:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <h3>John Doe</h3>
+                <p>Student ID: 2024001</p>
+            </div>
+        </div>
+        <ul class="nav-menu" style="list-style: none;">
+            <li><a href="student_dashboard.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="my_classes.html" class="nav-link"><i class="fas fa-book"></i> My Topics</a></li>
+            <li><a href="goal_selection.html" class="nav-link"><i class="fas fa-route"></i> Learning Path</a></li>
+            <li><a href="interview_prep.html" class="nav-link active"><i class="fas fa-briefcase"></i> Interview
+                    Prep</a></li>
+            <li><a href="projects_gallery.html" class="nav-link"><i class="fas fa-code"></i> Projects</a></li>
+            <li><a href="progress_achievements.html" class="nav-link"><i class="fas fa-trophy"></i> Achievements</a>
+            </li>
+            <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <div class="header-text">
+                <h1>Interview Prep Center</h1>
+                <p>Master technical interviews with curated questions from top companies.</p>
+            </div>
+            <button class="btn-solve" onclick="window.location.href='quiz.html'">Start Prep Quiz</button>
+        </div>
+
+        <h2 style="margin-bottom: 20px; font-size: 18px; color: var(--dark);">Targeted Companies</h2>
+        <div class="company-grid">
+            <div class="company-card active"><i class="fab fa-google"></i>
+                <div class="company-name">Google</div>
+            </div>
+            <div class="company-card"><i class="fab fa-amazon"></i>
+                <div class="company-name">Amazon</div>
+            </div>
+            <div class="company-card"><i class="fab fa-microsoft"></i>
+                <div class="company-name">Microsoft</div>
+            </div>
+            <div class="company-card"><i class="fab fa-apple"></i>
+                <div class="company-name">Apple</div>
+            </div>
+            <div class="company-card"><i class="fab fa-meta"></i>
+                <div class="company-name">Meta</div>
+            </div>
+            <div class="company-card"><i class="fas fa-building"></i>
+                <div class="company-name">Netflix</div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="cat-chip active">All Topics</div>
+            <div class="cat-chip">Arrays & Hashing</div>
+            <div class="cat-chip">Sliding Window</div>
+            <div class="cat-chip">Trees & Graphs</div>
+            <div class="cat-chip">Dynamic Programming</div>
+            <div class="cat-chip">System Design</div>
+        </div>
+
+        <div class="question-list">
+            <div class="question-card">
+                <div class="q-info">
+                    <h3>Two Sum</h3>
+                    <div class="q-meta">
+                        <span class="q-tag easy">Easy</span>
+                        <span>Array, Hash Map</span>
+                        <span><i class="far fa-eye"></i> 452k Solved</span>
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="window.location.href='topic_detail.html'">Solve Now</button>
+            </div>
+
+            <div class="question-card">
+                <div class="q-info">
+                    <h3>Longest Substring Without Repeating Characters</h3>
+                    <div class="q-meta">
+                        <span class="q-tag medium">Medium</span>
+                        <span>Hash Table, String</span>
+                        <span><i class="far fa-eye"></i> 156k Solved</span>
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="window.location.href='topic_detail.html'">Solve Now</button>
+            </div>
+
+            <div class="question-card">
+                <div class="q-info">
+                    <h3>Trapping Rain Water</h3>
+                    <div class="q-meta">
+                        <span class="q-tag hard">Hard</span>
+                        <span>Two Pointers, DP</span>
+                        <span><i class="far fa-eye"></i> 89k Solved</span>
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="window.location.href='topic_detail.html'">Solve Now</button>
+            </div>
+        </div>
+
+        <div class="mock-banner">
+            <div>
+                <h2>Ready for a Mock Interview?</h2>
+                <p style="opacity: 0.9;">Simulate a real scenario with time-limited coding and behavior questions.</p>
+            </div>
+            <a href="quiz.html" class="btn-mock">Start Simulation</a>
+        </div>
+    </main>
+</body>
+
+</html>

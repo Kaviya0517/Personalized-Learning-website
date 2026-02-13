@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistake Analysis | Learning Path</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --border: #e2e8f0;
+            --success: #48bb78;
+            --danger: #f56565;
+            --warning: #ed8936;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        .page-header {
+            background: white;
+            padding: 30px 50px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--light);
+            border: none;
+            border-radius: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .header-title h1 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .topic-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Performance Overview */
+        .overview-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) var(--percentage), var(--border) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .score-inner {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .score-val {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            display: block;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        /* Mistake List */
+        .section-title {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--danger);
+        }
+
+        .analysis-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            padding: 20px 30px;
+            background: #fff5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #fed7d7;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            background: #feb2b2;
+            color: #9b2c2c;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .q-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .answer-box {
+            padding: 15px 20px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .answer-box.user {
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            color: #c53030;
+        }
+
+        .answer-box.correct {
+            background: #f0fff4;
+            border: 2px solid #9ae6b4;
+            color: #276749;
+        }
+
+        .answer-type {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .answer-val {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* Analysis Section */
+        .explanation-box {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation-text {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Tips Card */
+        .tips-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            color: white;
+        }
+
+        .tips-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .tip-icon {
+            font-size: 20px;
+            color: #43e97b;
+        }
+
+        .ai-help-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: #43e97b;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .ai-help-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(67, 233, 123, 0.4);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 100px 50px;
+        }
+
+        .empty-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 20px;
+            }
+
+            .overview-card {
+                flex-direction: column;
+                gap: 30px;
+                padding: 30px;
+            }
+
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="header-left">
+            <a href="student_dashboard.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Dashboard
+            </a>
+            <div class="header-title">
+                <h1>Mistake Analysis</h1>
+                <div class="topic-badge" id="topicBadge">Arrays & Hashing</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="quiz.html" class="ai-help-btn" style="background: var(--primary);">
+                <i class="fas fa-redo"></i> Retake Quiz
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Overview Area -->
+        <div class="overview-card" id="overviewCard">
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-inner">
+                    <span class="score-val" id="scorePercent">0%</span>
+                    <span class="score-label">Score</span>
+                </div>
+            </div>
+            <div class="overview-stats">
+                <div class="stat-item">
+                    <span class="stat-val" style="color: var(--success);" id="statCorrect">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" style="color: var(--danger);" id="statWrong">0</span>
+                    <span class="stat-label">Mistakes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" style="color: var(--warning);" id="statXp">+0</span>
+                    <span class="stat-label">XP Earned</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" style="color: var(--primary);" id="statTime">10:00</span>
+                    <span class="stat-label">Time Spent</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Review Your Mistakes</h2>
+
+        <!-- Mistakes List -->
+        <div id="mistakesList">
+            <!-- Dynamic Content -->
+        </div>
+
+        <!-- AI Tips Section -->
+        <div class="tips-section" id="tipsSection">
+            <h3 class="tips-title"><i class="fas fa-magic"></i> AI-Powered Revision Tips</h3>
+            <div class="tips-list">
+                <div class="tip-item">
+                    <i class="fas fa-lightbulb tip-icon"></i>
+                    <div>
+                        <strong>Concept Reinforcement</strong>
+                        <p>Focus on memory mapping. Arrays use contiguous memory, meaning each element is right next to
+                            the other.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <i class="fas fa-bolt tip-icon"></i>
+                    <div>
+                        <strong>Efficiency Trick</strong>
+                        <p>Access is O(1) because the computer just calculates address = base + index * size. No
+                            searching needed!</p>
+                    </div>
+                </div>
+            </div>
+            <a href="ai_chatbot.html" class="ai-help-btn">
+                <i class="fas fa-robot"></i> Ask AI for More Explanations
+            </a>
+        </div>
+
+        <!-- No Mistakes State -->
+        <div id="noMistakes" class="empty-state" style="display: none;">
+            <i class="fas fa-star empty-icon"></i>
+            <h2>Perfect Store!</h2>
+            <p>You didn't make any mistakes. You're a master of this topic!</p>
+            <br>
+            <a href="topic_detail.html" class="ai-help-btn" style="background: var(--primary);">
+                Explore Next Topic <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            const results = JSON.parse(localStorage.getItem('lastQuizResult'));
+
+            if (!results || results.wrong === 0) {
+                document.getElementById('overviewCard').style.display = 'none';
+                document.getElementById('mistakesList').style.display = 'none';
+                document.getElementById('tipsSection').style.display = 'none';
+                document.querySelector('.section-title').style.display = 'none';
+                document.getElementById('noMistakes').style.display = 'block';
+                return;
+            }
+
+            // Populate Overview
+            document.getElementById('scorePercent').textContent = results.score + '%';
+            document.getElementById('statCorrect').textContent = results.correct;
+            document.getElementById('statWrong').textContent = results.wrong;
+            document.getElementById('statXp').textContent = `+${results.correct * 50}`;
+            document.getElementById('topicBadge').textContent = results.topic;
+
+            const circle = document.getElementById('scoreCircle');
+            circle.style.setProperty('--percentage', `${results.score}%`);
+
+            // Populate Mistakes
+            const list = document.getElementById('mistakesList');
+            const wrongAnswers = results.details.filter(d => !d.isCorrect);
+
+            wrongAnswers.forEach((mistake, idx) => {
+                const card = document.createElement('div');
+                card.className = 'analysis-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="q-number">Question ${idx + 1}</span>
+                        <span class="status-badge">Requires Review</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="q-text">${mistake.question}</div>
+                        <div class="answers-grid">
+                            <div class="answer-box user">
+                                <span class="answer-type">Your Answer</span>
+                                <div class="answer-val">${mistake.options[mistake.userAnswer] || 'No Answer'}</div>
+                            </div>
+                            <div class="answer-box correct">
+                                <span class="answer-type">Correct Answer</span>
+                                <div class="answer-val">${mistake.options[mistake.correctAnswer]}</div>
+                            </div>
+                        </div>
+                        <div class="explanation-box">
+                            <div class="explanation-title">
+                                <i class="fas fa-info-circle"></i> Why this is the answer?
+                            </div>
+                            <p class="explanation-text">
+                                ${getExplanation(mistake.question)}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        });
+
+        function getExplanation(question) {
+            if (question.includes('time complexity')) {
+                return "Array access is O(1) because elements are stored contiguously. The CPU can calculate the memory address of any element instantly using the formula: Base Address + (Index * Element Size).";
+            }
+            if (question.includes('characteristic')) {
+                return "A defining feature of arrays is that elements are stored in sequential memory locations. This 'contiguity' allows for very fast random access using indexes.";
+            }
+            if (question.includes('index')) {
+                return "In computer science, most indexing starts at 0. So, the 1st element is index 0, 2nd is index 1, and the 3rd is index 2.";
+            }
+            return "This concept is fundamental to understanding how data is organized in memory. Re-read the section on Array Basics to strengthen your mental model.";
+        }
+    </script>
+</body>
+
+</html>

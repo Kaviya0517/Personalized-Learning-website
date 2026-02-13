@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Personalized Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159957;
+            --accent: #155799;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --border: #e2e8f0;
+            --success: #48bb78;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar (Standardized) */
+        .sidebar {
+            width: 260px;
+            background: #1a5f7a;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .user-profile {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .user-info h3 {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            flex: 1;
+            max-width: 1600px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .welcome-section p {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .date-badge {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Hero Card - Resume Learning */
+        .resume-card {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.3);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resume-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: url('https://img.freepik.com/free-vector/learning-concept-illustration_114360-6186.jpg?t=st=1709...skip...') no-repeat center right;
+            background-size: contain;
+            opacity: 0.1;
+        }
+
+        .resume-content {
+            z-index: 1;
+        }
+
+        .resume-label {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .resume-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .resume-meta {
+            margin-bottom: 25px;
+            font-size: 16px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .resume-btn {
+            background: white;
+            color: var(--primary);
+            padding: 15px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .resume-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Action Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .action-icon.new {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .action-icon.stats {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .action-icon.discuss {
+            background: linear-gradient(135deg, #a18cd1, #667eea);
+        }
+
+        .action-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .action-desc {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .arrow-icon {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: var(--border);
+            transition: 0.3s;
+        }
+
+        .action-card:hover .arrow-icon {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Recent Activity / Simple Stats */
+        .simple-stats {
+            display: flex;
+            gap: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-circle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .stat-content h4 {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .stat-content p {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* AI Chatbot */
+        .ai-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+
+        .ai-fab:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <h3>John Doe</h3>
+                <p>Student</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="student_dashboard.html" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="my_classes.html" class="nav-link"><i class="fas fa-book"></i> My Topics</a></li>
+            <li><a href="subject_selection.html" class="nav-link"><i class="fas fa-layer-group"></i> Browse Subjects</a>
+            </li>
+            <li><a href="interview_prep.html" class="nav-link"><i class="fas fa-user-tie"></i> Interview Prep</a></li>
+            <li><a href="projects_gallery.html" class="nav-link"><i class="fas fa-project-diagram"></i> Projects</a>
+            </li>
+            <li><a href="progress_achievements.html" class="nav-link"><i class="fas fa-chart-line"></i> Progress</a>
+            </li>
+            <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="index.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="welcome-section">
+                <h1>Welcome back, John! 👋</h1>
+                <p>Ready to continue your learning journey?</p>
+            </div>
+            <div class="date-badge">
+                <i class="far fa-calendar-alt"></i>
+                <span id="currentDate">Oct 24, 2024</span>
+            </div>
+        </div>
+
+        <!-- Resume Learning Hero Card -->
+        <div class="resume-card">
+            <div class="resume-content">
+                <span class="resume-label">Continue Learning</span>
+                <h2 class="resume-title" id="currentTopicDisplay">Data Structures</h2>
+                <div class="resume-meta">
+                    <span><i class="fas fa-clock"></i> 35 mins left</span>
+                    <span><i class="fas fa-star"></i> Intermediate</span>
+                </div>
+                <a href="topic_detail.html" class="resume-btn">
+                    Resume <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Action Grid -->
+        <div class="action-grid">
+            <!-- Explore New -->
+            <div class="action-card" onclick="window.location.href='subject_selection.html'">
+                <div class="action-icon new">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h3 class="action-title">Explore New Subjects</h3>
+                <p class="action-desc">Browse our catalog of courses from CS to Math and start a new learning path.</p>
+                <i class="fas fa-arrow-right arrow-icon"></i>
+            </div>
+
+            <!-- Track Progress -->
+            <div class="action-card" onclick="window.location.href='progress_achievements.html'">
+                <div class="action-icon stats">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="action-title">View Achievements</h3>
+                <p class="action-desc">Check your daily streak, XP, and badges earned.</p>
+                <i class="fas fa-arrow-right arrow-icon"></i>
+            </div>
+
+            <!-- Practice -->
+            <div class="action-card" onclick="window.location.href='quiz.html'">
+                <div class="action-icon discuss">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3 class="action-title">Quick Practice</h3>
+                <p class="action-desc">Take a quick quiz to test your knowledge and keep your streak alive.</p>
+                <i class="fas fa-arrow-right arrow-icon"></i>
+            </div>
+        </div>
+
+        <!-- Simple Stats Footer -->
+        <div class="simple-stats">
+            <div class="stat-item">
+                <div class="stat-circle" style="background: #48bb78;"></div>
+                <div class="stat-content">
+                    <h4>Weekly Streak</h4>
+                    <p>5 Days 🔥</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-circle" style="background: #4299e1;"></div>
+                <div class="stat-content">
+                    <h4>Total XP</h4>
+                    <p>2,450</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-circle" style="background: #ed8936;"></div>
+                <div class="stat-content">
+                    <h4>Topics Completed</h4>
+                    <p>12</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="ai-fab" onclick="window.location.href='ai_chatbot.html'">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <script>
+        // Set current date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', dateOptions);
+
+        // Load last accessed topic
+        const lastTopic = localStorage.getItem('selectedTopic');
+        if (lastTopic) {
+            document.getElementById('currentTopicDisplay').innerText = lastTopic;
+        }
+    </script>
+
+</body>
+
+</html>
